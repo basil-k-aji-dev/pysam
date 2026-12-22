@@ -127,6 +127,24 @@ class TestCompressionVCF(TestCompression):
     preset = "vcf"
 
 
+class TestBGZFile:
+
+    def test_rewind_in_read_mode(self, tmp_path):
+        fn = str(tmp_path / "rewind.gz")
+        with pysam.BGZFile(fn, "wb") as outf:
+            outf.write(b"first\nsecond\n")
+
+        with pysam.BGZFile(fn) as inf:
+            assert inf.readline() == b"first"
+            inf.rewind()
+            assert inf.readline() == b"first"
+
+    def test_rewind_in_write_mode_raises(self, tmp_path):
+        with pysam.BGZFile(str(tmp_path / "rewind.gz"), "wb") as outf:
+            with pytest.raises(IOError):
+                outf.rewind()
+
+
 class IterationTest:
 
     with_comments = False

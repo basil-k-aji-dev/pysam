@@ -164,7 +164,7 @@ cdef class BGZFile(object):
         beginning of the file'''
         if not self.bgzf:
             raise ValueError("rewind() on closed BGZFile object")
-        if not self.bgzf.is_write:
+        if self.bgzf.is_write:
             raise IOError("Can't rewind in write mode")
         if bgzf_seek(self.bgzf, 0, SEEK_SET) < 0:
             raise IOError('Error seeking BGZFFile object')
