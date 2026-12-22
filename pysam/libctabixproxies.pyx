@@ -596,12 +596,12 @@ cdef class GTFProxy(NamedTupleProxy):
             else:
                 ## try to convert to a value
                 try:
-                    v = float(v)
                     v = int(v)
                 except ValueError:
-                    pass
-                except TypeError:
-                    pass
+                    try:
+                        v = float(v)
+                    except ValueError:
+                        pass
 
             yield n, v
 
@@ -685,12 +685,12 @@ cdef class GFF3Proxy(GTFProxy):
 
             ## try to convert to a value
             try:
-                value = float(value)
                 value = int(value)
             except ValueError:
-                pass
-            except TypeError:
-                pass
+                try:
+                    value = float(value)
+                except ValueError:
+                    pass
 
             yield key.strip(), value
 

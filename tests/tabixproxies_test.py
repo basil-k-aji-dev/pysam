@@ -201,6 +201,12 @@ class TestGTF(TestParser):
         r.new_text_attribute = "abc"
         assert 'new_text_attribute "abc"' in str(r).split("\t")[8]
 
+    def test_numeric_attributes_are_not_truncated(self):
+        r = next(self.tabix.fetch(parser=self.parser()))
+        r.attributes = 'gene_id "g1"; ratio 0.5; count 12345678901234567891;'
+        assert r.ratio == 0.5
+        assert r.count == 12345678901234567891
+
     def test_setting_start_is_one_based(self):
         r = next(self.tabix.fetch(parser=self.parser()))
         r.start = 1800
@@ -357,3 +363,9 @@ class TestGFF3(TestGTF):
 
         r.new_text_attribute = "abc"
         assert "new_text_attribute=abc" in str(r).split("\t")[8]
+
+    def test_numeric_attributes_are_not_truncated(self):
+        r = next(self.tabix.fetch(parser=self.parser()))
+        r.attributes = "ID=g1;ratio=0.5;count=12345678901234567891"
+        assert r.ratio == 0.5
+        assert r.count == 12345678901234567891
